@@ -1,0 +1,6 @@
+{
+  "name": "Hành Trình Nhỏ Của Chúng Mình — Phan Long & Thuỳ Linh",
+  "description": "Thiệp cưới phiêu lưu pixel 16-bit tương tác kể lại hành trình yêu thương của Lê Đức Phan Long & Nguyễn Thị Thuỳ Linh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
