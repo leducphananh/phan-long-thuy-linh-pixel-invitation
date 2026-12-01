@@ -1,8 +1,11 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import { soundEngine } from '../../audio/soundEngine';
 import { weddingConfig } from '../../config/weddingConfig';
 import { useTranslation } from '../../i18n';
 import {
+  GuestSide,
   RsvpPayload,
   RsvpSubmissionResult,
   submitRsvp,
@@ -15,6 +18,7 @@ const INITIAL_FORM: RsvpPayload = {
   guestName: '',
   phone: '',
   attending: 'yes',
+  side: 'both',
   guestCount: 1,
   message: '',
 };
@@ -60,6 +64,12 @@ export const RSVPForm: React.FC = () => {
     }
   };
 
+  const getSideLabel = (side: GuestSide) => {
+    if (side === 'groom') return t.rsvp.sideGroom;
+    if (side === 'bride') return t.rsvp.sideBride;
+    return t.rsvp.sideBoth;
+  };
+
   return (
     <section
       id="rsvp"
@@ -88,8 +98,8 @@ export const RSVPForm: React.FC = () => {
             </div>
 
             <div className="flex items-end justify-center gap-3">
-              <PixelCharacter role="bride" outfit="wedding" pose="wave" size={64} />
-              <PixelCharacter role="groom" outfit="wedding" pose="wave" facing="left" size={64} />
+              <PixelCharacter role="groom" outfit="wedding" pose="wave" size={64} />
+              <PixelCharacter role="bride" outfit="wedding" pose="wave" facing="left" size={64} />
             </div>
 
             <h3 className="font-pixel text-base sm:text-xl text-[#C94469] tracking-wide">
@@ -115,6 +125,12 @@ export const RSVPForm: React.FC = () => {
                     })`
                   : t.rsvp.summaryUnable}
               </p>
+              {result.payload.attending === 'yes' && (
+                <p>
+                  <span className="font-semibold">{t.rsvp.summarySide}</span>{' '}
+                  {getSideLabel(result.payload.side)}
+                </p>
+              )}
               {result.payload.phone && (
                 <p>
                   <span className="font-semibold">{t.rsvp.summaryPhone}</span>{' '}
@@ -247,40 +263,74 @@ export const RSVPForm: React.FC = () => {
               </div>
             </fieldset>
 
-            {/* Number of Guests (when attending) */}
+            {/* Side Selector & Number of Guests (when attending) */}
             {form.attending === 'yes' && (
-              <div>
-                <label className="block font-pixel text-[10px] sm:text-[11px] text-[#3D2B24] mb-2">
-                  {t.rsvp.guestCountLabel}
-                </label>
-                <div className="flex flex-wrap items-center gap-2">
-                  {Array.from(
-                    { length: weddingConfig.rsvp.maxGuestsPerParty },
-                    (_, i) => i + 1
-                  ).map((count) => (
-                    <button
-                      key={count}
-                      type="button"
-                      onClick={() => {
-                        soundEngine.playClick();
-                        setForm({ ...form, guestCount: count });
-                      }}
-                      aria-pressed={form.guestCount === count}
-                      className={`min-w-[46px] min-h-[46px] border-2 border-[#3D2B24] font-pixel text-xs tabular-nums cursor-pointer transition-colors ${
-                        form.guestCount === count
-                          ? 'bg-[#F6A97A] text-[#3D2B24] shadow-[0_3px_0_0_#3D2B24]'
-                          : 'bg-white text-[#6E5246] hover:bg-[#F5E6D3]'
-                      }`}
-                    >
-                      {count}
-                    </button>
-                  ))}
+              <div className="space-y-6">
+                <fieldset>
+                  <legend className="font-pixel text-[10px] sm:text-[11px] text-[#3D2B24] mb-2.5">
+                    {t.rsvp.sideLegend}
+                  </legend>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {(
+                      [
+                        { id: 'groom', label: t.rsvp.sideGroom },
+                        { id: 'bride', label: t.rsvp.sideBride },
+                        { id: 'both', label: t.rsvp.sideBoth },
+                      ] as const
+                    ).map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => {
+                          soundEngine.playClick();
+                          setForm({ ...form, side: option.id });
+                        }}
+                        aria-pressed={form.side === option.id}
+                        className={`px-3 py-3 min-h-[46px] border-2 border-[#3D2B24] font-story text-sm font-semibold cursor-pointer transition-colors ${
+                          form.side === option.id
+                            ? 'bg-[#F7B2C4] text-[#3D2B24] shadow-[0_3px_0_0_#3D2B24]'
+                            : 'bg-white text-[#6E5246] hover:bg-[#F5E6D3]'
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div>
+                  <label className="block font-pixel text-[10px] sm:text-[11px] text-[#3D2B24] mb-2">
+                    {t.rsvp.guestCountLabel}
+                  </label>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {Array.from(
+                      { length: weddingConfig.rsvp.maxGuestsPerParty },
+                      (_, i) => i + 1
+                    ).map((count) => (
+                      <button
+                        key={count}
+                        type="button"
+                        onClick={() => {
+                          soundEngine.playClick();
+                          setForm({ ...form, guestCount: count });
+                        }}
+                        aria-pressed={form.guestCount === count}
+                        className={`min-w-[46px] min-h-[46px] border-2 border-[#3D2B24] font-pixel text-xs tabular-nums cursor-pointer transition-colors ${
+                          form.guestCount === count
+                            ? 'bg-[#F6A97A] text-[#3D2B24] shadow-[0_3px_0_0_#3D2B24]'
+                            : 'bg-white text-[#6E5246] hover:bg-[#F5E6D3]'
+                        }`}
+                      >
+                        {count}
+                      </button>
+                    ))}
+                  </div>
+                  {errors.guestCount && (
+                    <p className="mt-1.5 text-sm text-[#B8324F] font-medium" role="alert">
+                      {errors.guestCount}
+                    </p>
+                  )}
                 </div>
-                {errors.guestCount && (
-                  <p className="mt-1.5 text-sm text-[#B8324F] font-medium" role="alert">
-                    {errors.guestCount}
-                  </p>
-                )}
               </div>
             )}
 

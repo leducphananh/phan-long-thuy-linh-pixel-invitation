@@ -195,12 +195,12 @@ export const weddingConfig: WeddingConfig = {
     },
   },
   backgrounds: {
-    level0: '/src/assets/images/level0_sunset_lake_1795918706497.jpg',
-    level1: '/src/assets/images/level1_spring_park_1795918710972.jpg',
-    level2: '/src/assets/images/level2_golden_town_1795918710150.jpg',
-    level3: '/src/assets/images/level3_starlit_garden_1795918711818.jpg',
-    level4: '/src/assets/images/level4_wedding_venue_1795918711458.jpg',
-    finalScene: '/src/assets/images/final_horizon_sunset_1795918711581.jpg',
+    level0: '/assets/images/level0_sunset_lake_1795918706497.jpg',
+    level1: '/assets/images/level1_spring_park_1795918710972.jpg',
+    level2: '/assets/images/level2_golden_town_1795918710150.jpg',
+    level3: '/assets/images/level3_starlit_garden_1795918711818.jpg',
+    level4: '/assets/images/level4_wedding_venue_1795918711458.jpg',
+    finalScene: '/assets/images/final_horizon_sunset_1795918711581.jpg',
   },
   gallery: [
     {
@@ -380,10 +380,10 @@ export const weddingConfig: WeddingConfig = {
     },
   },
   rsvp: {
-    supabaseUrl: '',
-    supabaseAnonKey: '',
-    tableName: 'wedding_rsvps',
-    maxGuestsPerParty: 5,
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+    supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+    tableName: 'rsvp',
+    maxGuestsPerParty: 6,
     rsvpDeadline: {
       vi: '20 Tháng 12, 2026',
       en: 'December 20, 2026',

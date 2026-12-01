@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { useTranslation } from '../../i18n';
@@ -25,11 +27,16 @@ function calculateTimeLeft(targetISO: string): TimeLeft {
 
 export const Countdown: React.FC = () => {
   const { t, l } = useTranslation();
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() =>
-    calculateTimeLeft(weddingConfig.dates.weddingDateISO)
-  );
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    reached: false,
+  });
 
   useEffect(() => {
+    setTimeLeft(calculateTimeLeft(weddingConfig.dates.weddingDateISO));
     const timer = window.setInterval(() => {
       setTimeLeft(calculateTimeLeft(weddingConfig.dates.weddingDateISO));
     }, 1000);

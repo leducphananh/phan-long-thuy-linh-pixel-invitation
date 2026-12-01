@@ -16,7 +16,7 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Lora', Georgia, serif;
+    font-family: var(--font-story), Georgia, serif;
     overflow-x: hidden;
   }
 
@@ -27,19 +27,19 @@
 }
 
 .font-pixel {
-  font-family: 'Press Start 2P', monospace;
+  font-family: var(--font-pixel-en), monospace;
   line-height: 1.55;
 }
 
 html[lang='vi'] .font-pixel {
-  font-family: 'Chakra Petch', 'Lora', sans-serif;
+  font-family: var(--font-pixel-vi), var(--font-story), sans-serif;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.35;
 }
 
 .font-story {
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--font-story), Georgia, serif;
 }
 
 .pixelated {

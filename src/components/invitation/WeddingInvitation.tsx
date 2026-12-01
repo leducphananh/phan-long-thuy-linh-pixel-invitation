@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { ExternalLink, MapPin, Calendar, Clock } from 'lucide-react';
 import { EventLocation, weddingConfig } from '../../config/weddingConfig';

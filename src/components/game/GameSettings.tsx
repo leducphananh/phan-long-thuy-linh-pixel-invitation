@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Lock, Music, RotateCcw, SkipForward, Volume2, VolumeX, X, Check } from 'lucide-react';
 import { GAME_LEVELS, LevelId, TOTAL_COLLECTIBLE_HEARTS, ViewMode } from '../../game/useGameState';

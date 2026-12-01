@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { soundEngine } from '../audio/soundEngine';
 import { weddingConfig } from '../config/weddingConfig';
 
@@ -102,7 +104,8 @@ function saveProgress(progress: PersistedProgress): void {
 }
 
 export function useGameState() {
-  const [progress, setProgress] = useState<PersistedProgress>(() => loadProgress());
+  const [progress, setProgress] = useState<PersistedProgress>(DEFAULT_PROGRESS);
+  const hydratedRef = useRef(false);
   const [currentLevel, setCurrentLevel] = useState<LevelId>(0);
   const [viewMode, setViewMode] = useState<ViewMode>('GAME');
   const [transitionTarget, setTransitionTarget] = useState<{
@@ -115,6 +118,13 @@ export function useGameState() {
   const [sfxEnabled, setSfxEnabled] = useState(true);
 
   useEffect(() => {
+    const saved = loadProgress();
+    hydratedRef.current = true;
+    setProgress(saved);
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) return;
     saveProgress(progress);
   }, [progress]);
 

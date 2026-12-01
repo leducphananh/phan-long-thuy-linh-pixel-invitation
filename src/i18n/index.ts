@@ -1,3 +1,5 @@
+'use client';
+
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { en } from './locales/en';
 import { vi } from './locales/vi';
@@ -53,7 +55,14 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>(() => loadSavedLanguage());
+  const [language, setLanguageState] = useState<Language>('vi');
+
+  useEffect(() => {
+    const saved = loadSavedLanguage();
+    if (saved !== 'vi') {
+      setLanguageState(saved);
+    }
+  }, []);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { soundEngine } from '../../audio/soundEngine';
 import { useTranslation } from '../../i18n';

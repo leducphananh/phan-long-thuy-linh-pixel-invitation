@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Menu, Music, Volume2, VolumeX } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';

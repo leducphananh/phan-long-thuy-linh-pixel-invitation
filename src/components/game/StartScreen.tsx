@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { useTranslation } from '../../i18n';

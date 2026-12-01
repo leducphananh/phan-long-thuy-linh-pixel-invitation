@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Check, Copy, Eye, EyeOff } from 'lucide-react';
 import { soundEngine } from '../../audio/soundEngine';
@@ -35,7 +37,7 @@ export const GiftSection: React.FC = () => {
   return (
     <section
       id="gift"
-      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#F4E7D7] border-t-[3px] border-[#3D2B24]"
+      className="py-16 sm:py-24 px-4 sm:px-6 bg-[#FFF8EE] border-t-[3px] border-[#3D2B24]"
     >
       <div className="max-w-[820px] mx-auto text-center">
         <div className="flex items-center justify-center gap-3 mb-3">

@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { LevelId } from '../../game/useGameState';
 import { useTranslation } from '../../i18n';

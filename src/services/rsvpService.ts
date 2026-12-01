@@ -1,10 +1,13 @@
 import { weddingConfig } from '../config/weddingConfig';
 import { formatTemplate, getTranslations, Language } from '../i18n';
 
+export type GuestSide = 'groom' | 'bride' | 'both';
+
 export interface RsvpPayload {
   guestName: string;
   phone: string;
   attending: 'yes' | 'no';
+  side: GuestSide;
   guestCount: number;
   message: string;
 }
@@ -17,6 +20,7 @@ export interface RsvpValidationResult {
 export interface RsvpSubmissionResult {
   ok: boolean;
   savedToBackend: boolean;
+  mode: 'google_sheet' | 'supabase' | 'local';
   submittedAt: string;
   payload: RsvpPayload;
 }
@@ -61,10 +65,8 @@ export function validateRsvp(
 }
 
 /**
- * Separate RSVP submission service designed to connect directly to Supabase.
- * - If Supabase credentials are configured in weddingConfig.rsvp, sends a real REST POST.
- * - If not yet configured, returns a validated preview confirmation without claiming
- *   that data was saved to a remote database.
+ * Submits RSVP to Next.js `/api/rsvp` route (Google Sheets Service Account + Supabase backup).
+ * Falls back cleanly and reports `savedToBackend: false` if neither backend is configured.
  */
 export async function submitRsvp(
   payload: RsvpPayload,
@@ -75,52 +77,46 @@ export async function submitRsvp(
     guestName: payload.guestName.trim(),
     phone: payload.phone.trim(),
     attending: payload.attending,
+    side: payload.side,
     guestCount: payload.attending === 'yes' ? payload.guestCount : 0,
     message: payload.message.trim(),
   };
 
   const submittedAt = new Date().toISOString();
-  const { supabaseUrl, supabaseAnonKey, tableName } = weddingConfig.rsvp;
 
-  if (supabaseUrl && supabaseAnonKey) {
-    const endpoint = `${supabaseUrl.replace(/\/$/, '')}/rest/v1/${tableName}`;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: supabaseAnonKey,
-        Authorization: `Bearer ${supabaseAnonKey}`,
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify({
-        guest_name: normalized.guestName,
-        phone: normalized.phone || null,
-        attending: normalized.attending === 'yes',
-        guest_count: normalized.guestCount,
-        message: normalized.message || null,
-        submitted_at: submittedAt,
-      }),
-    });
+  const response = await fetch('/api/rsvp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      name: normalized.guestName,
+      phone: normalized.phone,
+      attending: normalized.attending === 'yes',
+      side: normalized.side,
+      guestsCount: normalized.guestCount,
+      message: normalized.message,
+    }),
+  });
 
-    if (!response.ok) {
-      throw new Error(
+  const data = (await response.json().catch(() => ({}))) as {
+    success?: boolean;
+    savedToBackend?: boolean;
+    mode?: 'google_sheet' | 'supabase' | 'local';
+    message?: string;
+  };
+
+  if (!response.ok || !data.success) {
+    throw new Error(
+      data.message ||
         formatTemplate(t.rsvp.service.httpErrorPrefix, { status: response.status })
-      );
-    }
-
-    return {
-      ok: true,
-      savedToBackend: true,
-      submittedAt,
-      payload: normalized,
-    };
+    );
   }
-
-  await new Promise((resolve) => setTimeout(resolve, 420));
 
   return {
     ok: true,
-    savedToBackend: false,
+    savedToBackend: Boolean(data.savedToBackend),
+    mode: data.mode || 'local',
     submittedAt,
     payload: normalized,
   };

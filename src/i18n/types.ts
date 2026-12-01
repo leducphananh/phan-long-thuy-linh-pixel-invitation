@@ -181,6 +181,10 @@ export interface TranslationDictionary {
     attendanceLegend: string;
     attendYes: string;
     attendNo: string;
+    sideLegend: string;
+    sideGroom: string;
+    sideBride: string;
+    sideBoth: string;
     guestCountLabel: string;
     messageLabel: string;
     messagePlaceholder: string;
@@ -190,6 +194,7 @@ export interface TranslationDictionary {
     wishesReceived: string;
     thankYouPrefix: string;
     summaryAttendance: string;
+    summarySide: string;
     summaryAttendingCount: string;
     summaryGuestSingular: string;
     summaryGuestPlural: string;
@@ -208,6 +213,45 @@ export interface TranslationDictionary {
       savedMessage: string;
       previewMessage: string;
       httpErrorPrefix: string;
+    };
+  };
+  guestbook: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    formTitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    relationshipLabel: string;
+    relationships: {
+      friend: string;
+      colleague: string;
+      family: string;
+      relative: string;
+      other: string;
+    };
+    messageLabel: string;
+    messagePlaceholder: string;
+    submitButton: string;
+    submittingButton: string;
+    thankYouFooter: string;
+    wishesCountSuffix: string;
+    listTitle: string;
+    refreshButton: string;
+    loadingText: string;
+    emptyTitle: string;
+    emptySubtitle: string;
+    likeTooltip: string;
+    localModeNotice: string;
+    supabaseModeNotice: string;
+    justNow: string;
+    minutesAgoSuffix: string;
+    hoursAgoSuffix: string;
+    yesterday: string;
+    daysAgoSuffix: string;
+    validation: {
+      nameRequired: string;
+      messageRequired: string;
     };
   };
   gift: {

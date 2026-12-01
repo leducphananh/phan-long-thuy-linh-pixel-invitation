@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { soundEngine } from '../../audio/soundEngine';
 import { weddingConfig } from '../../config/weddingConfig';

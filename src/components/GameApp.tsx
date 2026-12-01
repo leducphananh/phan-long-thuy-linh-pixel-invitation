@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { LevelId, useGameState } from '../game/useGameState';
 import { useTranslation } from '../i18n';
@@ -9,6 +11,7 @@ import { StartScreen } from './game/StartScreen';
 import { Countdown } from './invitation/Countdown';
 import { FinalScreen } from './invitation/FinalScreen';
 import { GiftSection } from './invitation/GiftSection';
+import { Guestbook } from './invitation/Guestbook';
 import { LoveGallery } from './invitation/LoveGallery';
 import { RSVPForm } from './invitation/RSVPForm';
 import { WeddingInvitation } from './invitation/WeddingInvitation';
@@ -73,6 +76,7 @@ export const GameApp: React.FC = () => {
             <LoveGallery />
             <Countdown />
             <RSVPForm />
+            <Guestbook />
             <GiftSection />
             <FinalScreen onReplayAdventure={() => game.goToLevel(0)} />
           </div>
